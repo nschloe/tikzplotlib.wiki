@@ -1,0 +1,84 @@
+This is matplotlib2tikz, a Python script for converting matplotlib figures into
+native Pgfplots (TikZ) figures.
+
+To download matplotlibtikz, go to its page on GitHub
+https://github.com/nschloe/matplotlib2tikz.
+
+The workflow is as follows:
+
+1. 
+   + Place the matplotlib2tikz script in a directory where Python can find it (e.g., $PYTHONPATH).
+     You can install it systemwide with
+      #+BEGIN_EXAMPLE
+     sudo python setup.py install 
+      #+END_EXAMPLE
+      or place the script matplotlib2tikz.py into the directory where you intend to use it.
+    + Make sure that your LaTeX installation includes the packages
+          + TikZ (aka PGF, >=2.00), and
+          + Pgfplots (>=1.3).
+
+2. Generate your matplotlib plot as usual.
+
+3. Instead of pyplot.show(), invoke matplotlib2tikz by
+      #+BEGIN_EXAMPLE
+tikz_save( 'myfile.tikz' );
+      #+END_EXAMPLE
+to store the TikZ file as myfile.tikz. Load the libary with:
+      #+BEGIN_EXAMPLE
+from matplotlib2tikz import save as tikz_save
+      #+END_EXAMPLE
+
+      Optional:
+
+      The scripts accepts several options, for example 'height', 'width',
+      'encoding', and some others. Invoke by
+       #+BEGIN_EXAMPLE
+tikz_save( 'myfile.tikz', figureheight='4cm', figurewidth='6cm' )
+       #+END_EXAMPLE
+
+      IMPORTANT:
+
+     eHeight and width must be set large enough; setting it too low it may
+     result in a LaTeX compilation failure such as
+        - Dimension Too Large, or
+        - Arithmetic Overflow
+      (see information about these errors in the manual of Pgfplots)
+
+      To specify the dimension of the plot from within the LaTeX document, try
+      #+BEGIN_EXAMPLE
+tikz_save('myfile.tikz',
+figureheight = '\\figureheight',
+figurewidth = '\\figurewidth'
+                  )
+      #+END_EXAMPLE
+
+      and in the LaTeX source
+      #+BEGIN_EXAMPLE
+\newlength\figureheight
+\newlength\figurewidth
+\setlength\figureheight{4cm}
+\setlength\figurewidth{6cm}
+\input{myfile.tikz}
+      #+END_EXAMPLE
+3. Add the contents of myfile.tikz into your LaTeX source code; a convenient
+      way of doing so is to use \input{/path/to/myfile.tikz}. Also make sure
+      that at the header of your document the packages TikZ and Pgfplots are
+      included:
+
+      #+BEGIN_EXAMPLE
+\usepackage{tikz}
+\usepackage{pgfplots}
+      #+END_EXAMPLE
+
+      Optionally, to use features of the latest Pgfplots package (as of
+      Pgfplots 1.3), insert
+
+      #+BEGIN_EXAMPLE
+\pgfplotsset{compat=newest}
+      #+END_EXAMPLE
+
+
+If you experience bugs, would like to contribute, have nice examples of what
+matplotlib2tikz can do, or if you are just looking for more information, then
+please visit the web page of matplotlib2tikz
+https://github.com/nschloe/matplotlib2tikz.
