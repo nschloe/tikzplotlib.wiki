@@ -1,31 +1,31 @@
-This is matplotlib2tikz, a Python script for converting matplotlib figures into
+This is tikzplotlib, a Python script for converting matplotlib figures into
 native Pgfplots (TikZ) figures.
 
-To download matplotlibtikz, go to its page on GitHub
-https://github.com/nschloe/matplotlib2tikz.
+To download tikzplotlib, go to its page on GitHub
+https://github.com/nschloe/tikzplotlib.
 
 The workflow is as follows:
 
 1. 
-   + Place the matplotlib2tikz script in a directory where Python can find it (e.g., $PYTHONPATH).
+   + Place the tikzplotlib script in a directory where Python can find it (e.g., $PYTHONPATH).
      You can install it systemwide with
       #+BEGIN_EXAMPLE
 sudo python setup.py install 
       #+END_EXAMPLE
-      or place the script matplotlib2tikz.py into the directory where you intend to use it.
+      or place the script tikzplotlib.py into the directory where you intend to use it.
     + Make sure that your LaTeX installation includes the packages
           + TikZ (aka PGF, >=2.00), and
           + Pgfplots (>=1.3).
 
 2. Generate your matplotlib plot as usual.
 
-3. Instead of pyplot.show(), invoke matplotlib2tikz by
+3. Instead of pyplot.show(), invoke tikzplotlib by
       #+BEGIN_EXAMPLE
 tikz_save( 'myfile.tikz' );
       #+END_EXAMPLE
 to store the TikZ file as myfile.tikz. Load the libary with:
       #+BEGIN_EXAMPLE
-from matplotlib2tikz import save as tikz_save
+from tikzplotlib import save as tikz_save
       #+END_EXAMPLE
 
       Optional:
@@ -79,6 +79,6 @@ figurewidth = '\\figurewidth'
 
 
 If you experience bugs, would like to contribute, have nice examples of what
-matplotlib2tikz can do, or if you are just looking for more information, then
-please visit the web page of matplotlib2tikz
-https://github.com/nschloe/matplotlib2tikz.
+tikzplotlib can do, or if you are just looking for more information, then
+please visit the web page of tikzplotlib
+https://github.com/nschloe/tikzplotlib.
