@@ -10,7 +10,7 @@ The workflow is as follows:
    + Place the tikzplotlib script in a directory where Python can find it (e.g., $PYTHONPATH).
      You can install it systemwide with
       #+BEGIN_EXAMPLE
-sudo python setup.py install 
+    python3 setup.py install --user
       #+END_EXAMPLE
       or place the script tikzplotlib.py into the directory where you intend to use it.
     + Make sure that your LaTeX installation includes the packages
